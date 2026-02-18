@@ -68,3 +68,25 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+---
+
+## Project Workflow (overview)
+
+- **Local development**: run `npm install` then `npm start` to launch the dev server at `http://localhost:3000`.
+- **Build for production**: run `npm run build` to produce optimized static files in the `build/` folder.
+- **Dockerized build**: the `Dockerfile` uses a two-stage build: a `builder` stage runs `npm install` and `npm run build`, then the production stage copies the `build/` output and installs `serve` to serve static files on port `3000`.
+- **Compose integration**: `docker-compose.yml` defines a `frontend` service that builds the image from `./frontend` and exposes port `3000`. The environment variable `REACT_APP_API` configures the backend API base URL.
+
+## Quick Commands
+
+- Install deps: `npm install`
+- Start dev server: `npm start`
+- Build production: `npm run build`
+- Build Docker image: `docker-compose build frontend`
+- Run full stack: `docker-compose up --build`
+
+## Notes
+
+- Keep the `.dockerignore` in `frontend/` to exclude `node_modules` and the `build/` folder from the Docker build context to speed up builds and avoid large transfers.
+- If you see input/output errors during `docker build`, try pruning build cache and restarting Docker Desktop.
